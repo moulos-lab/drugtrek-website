@@ -447,6 +447,7 @@ h3{font-size:1.15rem}
 .stages{list-style:none;margin:0 0 56px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .stage{background:#fff;padding:22px 20px;display:flex;flex-direction:column;gap:6px;border-top:3px solid var(--blue)}
 .stage .tag{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;background:var(--blue);color:#fff}
+.stage.ongoing .tag{background:transparent;color:var(--blue);border:1px solid var(--blue)}
 .stage.next{border-top-color:#B9C2D3}
 .stage.next .tag{background:transparent;color:var(--muted);border:1px solid #B9C2D3}
 .stage.focus{border-top-color:var(--violet);box-shadow:0 8px 22px rgba(72,41,136,.14)}
@@ -675,8 +676,8 @@ tr.key td:first-child{box-shadow:inset 4px 0 0 var(--violet)}
 <li class="stage done"><span class="tag" data-i18n="t167">Completed</span><h3 data-i18n="t168">Target discovery</h3><p data-i18n="t169">ATX–LPA axis established in pulmonary fibrosis by Fleming.</p></li>
 <li class="stage done"><span class="tag" data-i18n="t170">Completed</span><h3 data-i18n="t171">Lead discovery</h3><p data-i18n="t172">Structure-based screening and SAR modelling across seven chemical classes.</p></li>
 <li class="stage done"><span class="tag" data-i18n="t173">Completed</span><h3 data-i18n="t174">Lead optimisation</h3><p data-i18n="t175">Medicinal chemistry that produced EL244.</p></li>
-<li class="stage done"><span class="tag" data-i18n="t176">Completed</span><h3 data-i18n="t177">ADMET and PK/PD</h3><p data-i18n="t178">Discovery panel, lung pharmacokinetics and lipidomic target engagement.</p></li>
 <li class="stage done"><span class="tag" data-i18n="t179">Completed</span><h3 data-i18n="t180">Efficacy proof of concept</h3><p data-i18n="t181">Bleomycin mouse model with respiratory function, plus human lung slices.</p></li>
+<li class="stage ongoing"><span class="tag" data-i18n="t176">Ongoing</span><h3 data-i18n="t177">ADMET and PK/PD profiling</h3><p data-i18n="t178">Discovery panel, lung pharmacokinetics and lipidomic target engagement.</p></li>
 <li class="stage next focus"><span class="tag" data-i18n="t182">Next</span><h3 data-i18n="t183">IND-enabling studies</h3><p data-i18n="t184">Scalable synthesis, inhalable formulation, GLP safety and PK.</p></li>
 <li class="stage next"><span class="tag" data-i18n="t185">Then</span><h3 data-i18n="t186">IND application</h3><p data-i18n="t187">Led by a specialist CRO under EMA and FDA guidance.</p></li>
 <li class="stage next"><span class="tag" data-i18n="t188">Then</span><h3 data-i18n="t189">Phase 1</h3><p data-i18n="t190">First-in-human planning with clinical key opinion leaders.</p></li>
@@ -860,8 +861,51 @@ tr.key td:first-child{box-shadow:inset 4px 0 0 var(--violet)}
 </div>
 </section>
 </main>
+<!-- PRIVACY -->
+<div class="titlebar" data-page="privacy"><div class="wrap"><h1 data-i18n="t700">Privacy Policy</h1><p class="crumbs" data-i18n="t701"><a href="#home">Home</a> / <span>Privacy Policy</span></p></div></div>
+<section aria-labelledby="priv-title" class="band white" data-page="privacy">
+<div class="wrap">
+<div class="sec-head">
+<h2 data-i18n="t702" id="priv-title">How we handle personal data</h2>
+</div>
+<div class="prose">
+<h3 data-i18n="t704">1. DRUGTREK</h3>
+<p data-i18n="t705">DRUGTREK is the controller of the personal data described in this notice.<br/>Registered office: Patras Science Park, 26504 Rio, Patras, Greece</p>
+<p data-i18n="t706">For anything that concerns privacy or your personal data &mdash; a question, a request or a complaint &mdash; write to <a href="mailto:v.aidinis@drugtrek.com">v.aidinis@drugtrek.com</a> or call <a href="tel:+302109654382">+30 210 965 4382</a>.</p>
+<h3 data-i18n="t707">2. What personal data we collect</h3>
+<p data-i18n="t708"><strong>Through the contact form:</strong> your name, your organisation, your email address and the text of your message. The form sends nothing to a server of ours. It opens your own email program with the message prepared, so we receive your data only if you choose to send that email.</p>
+<p data-i18n="t709"><strong>Through server logs:</strong> our hosting provider records the IP address, the browser type and the time of each request. This is necessary to serve the pages and to protect the site from abuse.</p>
+<p data-i18n="t710"><strong>In your own browser:</strong> your choice of language, stored locally on your device. It is never transmitted to us and we cannot read it.</p>
+<h3 data-i18n="t711">3. Why we process it, and on what legal basis</h3>
+<p data-i18n="t712">We use what you send us to answer your enquiry and, where there is reason to, to continue a scientific or business discussion. We use server logs to keep the site available and secure. In both cases the legal basis is our legitimate interests under Article 6(1)(f) of the GDPR &mdash; running a business and replying to the people who approach us. We collect no special categories of data and we make no automated decisions about you.</p>
+<h3 data-i18n="t713">4. Who else has access</h3>
+<p data-i18n="t714">The website is hosted by Cloudflare, which processes server log data on our behalf. Email we receive is handled by our email provider, Google Workspace. Both act only on our instructions, under a data processing agreement as required by Article 28 of the GDPR. Before engaging a provider we satisfy ourselves that it offers sufficient guarantees of technical and organisational security. We do not sell personal data, and we do not share it for advertising or profiling.</p>
+<h3 data-i18n="t715">5. How long we keep it</h3>
+<p data-i18n="t716">We do not set a fixed retention period for correspondence. We keep what you send us for as long as the matter it concerns is live, and afterwards for as long as it remains relevant to a partnership, licensing or regulatory discussion that may follow from it. Where a law or an agreement in force requires us to keep something for longer, we do. Server logs are kept for the period set by our hosting provider. When data is no longer needed for the purpose it was collected for, and no legal or regulatory obligation requires us to keep it, we delete it.</p>
+<h3 data-i18n="t717">6. Transfers outside the EEA</h3>
+<p data-i18n="t718">Our hosting provider operates a global network, so data may be processed outside the European Economic Area. Where that happens, the transfer is covered by the European Commission&rsquo;s standard contractual clauses.</p>
+<h3 data-i18n="t719">7. How we protect it</h3>
+<p data-i18n="t720">The site is served only over an encrypted connection (HTTPS). It consists of static files: there is no database, no login and no code running on the server, so no personal data is stored on the website itself. Because the contact form opens your own email program instead of transmitting your message, that message exists only in your mailbox and in ours.</p>
+<h3 data-i18n="t722">8. Your rights</h3>
+<p data-i18n="t723">You have the right to ask us for a copy of the personal data we hold about you, to have it corrected if it is wrong, to have it erased, to restrict or object to the way we use it, and to receive it in a portable, machine-readable form.</p>
+<p data-i18n="t724">We will erase your data when it is no longer necessary for the purpose it was collected for, when you object to the processing and no overriding legitimate ground remains, when it has been processed unlawfully, or when erasure is required by law. We may keep it where a legal obligation requires us to, or where it is needed to establish, exercise or defend a legal claim.</p>
+<p data-i18n="t725">To exercise any of these rights, write to <a href="mailto:v.aidinis@drugtrek.com">v.aidinis@drugtrek.com</a>. We will respond within one month of receiving your request, as Article 12 of the GDPR requires, and we keep a record of each request and of what we did about it.</p>
+<p data-i18n="t726">If you believe we have handled your data unlawfully, you may lodge a complaint with the Hellenic Data Protection Authority (Kifissias 1-3, 115 23 Athens, <a href="https://www.dpa.gr" rel="noopener" target="_blank">www.dpa.gr</a>).</p>
+<h3 data-i18n="t727">9. If something goes wrong</h3>
+<p data-i18n="t728">If a personal data breach occurs that is likely to result in a risk to your rights and freedoms, we will notify the Hellenic Data Protection Authority within 72 hours of becoming aware of it, and we will inform you directly where the risk to you is high.</p>
+<h3 data-i18n="t729">10. Cookies and tracking</h3>
+<p data-i18n="t730">This website sets no cookies. It carries no analytics, no advertising tags and no third-party tracking of any kind. The only thing stored on your device is your language preference, which you set yourself by using the language switch.</p>
+<h3 data-i18n="t731">11. Links to other websites</h3>
+<p data-i18n="t732">Some pages link to sites we do not control &mdash; journal articles through doi.org, clinical trial registries and the websites of regulatory authorities. Once you follow such a link, that site&rsquo;s own privacy policy applies, and we have no control over how it handles your data.</p>
+</div>
+</div>
+</section>
 <!-- FOOTER -->
 <style>
+.prose{max-width:760px}
+.prose h3{font:700 1.05rem/1.4 'Raleway','Open Sans',sans-serif;color:var(--ink);margin:30px 0 10px}
+.prose h3:first-child{margin-top:0}
+.prose p{margin:0 0 14px;color:var(--text);line-height:1.75}
 .foot{background:var(--dark);color:#A7ABB3;font-size:13.5px;padding:64px 0 40px}
 .foot .cols{display:grid;grid-template-columns:1fr 1.3fr 1fr 1.1fr;gap:36px}
 .foot h2{color:#fff;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:18px}
@@ -875,6 +919,9 @@ tr.key td:first-child{box-shadow:inset 4px 0 0 var(--violet)}
 .bottom{background:var(--dark-2);color:#8E929B;font-size:12.5px;padding:18px 0}
 .bottom .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
 .totop{color:#E3E5EA;font-weight:600}
+.bottom .legal{display:flex;gap:20px}
+.bottom .legal a{color:#E3E5EA;font-weight:600}
+.bottom .legal a:hover{color:#C9B8F2}
 @media (max-width:980px){.foot .cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.foot .cols{grid-template-columns:1fr}}
 </style>
@@ -924,7 +971,7 @@ tr.key td:first-child{box-shadow:inset 4px 0 0 var(--violet)}
 <div class="bottom">
 <div class="wrap">
 <span data-i18n="t297">DrugTrek © 2026. EL244 is an investigational compound that has not been approved by any regulatory authority. Nothing on this site is medical advice or an offer to sell securities.</span>
-<a class="totop" data-i18n="t298" href="#home">Top</a>
+<span class="legal"><a data-i18n="t995" href="#privacy">Privacy Policy</a> <a class="totop" data-i18n="t298" href="#home">Top</a></span>
 </div>
 </div>
 </footer>
@@ -933,6 +980,38 @@ tr.key td:first-child{box-shadow:inset 4px 0 0 var(--violet)}
    Values are HTML, so keep any <sup>, <small>, <strong> and <a> tags from the English.
    Every key left out simply stays in English. */
 const EL_TRANSLATIONS = {
+ "t995": "Πολιτική Απορρήτου",
+ "t704": "1. DRUGTREK",
+ "t705": "Η DRUGTREK είναι ο υπεύθυνος επεξεργασίας των προσωπικών δεδομένων που περιγράφονται στην παρούσα ενημέρωση.<br/>Έδρα: Επιστημονικό Πάρκο Πατρών, 26504 Ρίο, Πάτρα, Ελλάδα",
+ "t706": "Για οτιδήποτε αφορά την ιδιωτικότητα ή τα προσωπικά σας δεδομένα &mdash; ερώτημα, αίτημα ή καταγγελία &mdash; γράψτε στο <a href=\"mailto:v.aidinis@drugtrek.com\">v.aidinis@drugtrek.com</a> ή καλέστε στο <a href=\"tel:+302109654382\">+30 210 965 4382</a>.",
+ "t707": "2. Ποια προσωπικά δεδομένα συλλέγουμε",
+ "t708": "<strong>Μέσω της φόρμας επικοινωνίας:</strong> το ονοματεπώνυμό σας, τον φορέα σας, τη διεύθυνση email σας και το κείμενο του μηνύματός σας. Η φόρμα δεν στέλνει τίποτα σε δικό μας server. Ανοίγει το δικό σας πρόγραμμα ηλεκτρονικού ταχυδρομείου με το μήνυμα έτοιμο, οπότε λαμβάνουμε τα δεδομένα σας μόνο αν επιλέξετε να το στείλετε.",
+ "t709": "<strong>Μέσω των αρχείων καταγραφής:</strong> ο πάροχος φιλοξενίας καταγράφει τη διεύθυνση IP, τον τύπο του προγράμματος περιήγησης και την ώρα κάθε αιτήματος. Αυτό είναι απαραίτητο για την εμφάνιση των σελίδων και για την προστασία του ιστότοπου από καταχρηστική χρήση.",
+ "t710": "<strong>Στο δικό σας πρόγραμμα περιήγησης:</strong> η επιλογή γλώσσας, αποθηκευμένη τοπικά στη συσκευή σας. Δεν μεταδίδεται ποτέ σε εμάς και δεν μπορούμε να τη διαβάσουμε.",
+ "t711": "3. Γιατί τα επεξεργαζόμαστε και με ποια νομική βάση",
+ "t712": "Χρησιμοποιούμε όσα μας στέλνετε για να απαντήσουμε στο αίτημά σας και, όπου υπάρχει λόγος, για να συνεχίσουμε μια επιστημονική ή επιχειρηματική συζήτηση. Χρησιμοποιούμε τα αρχεία καταγραφής για να διατηρούμε τον ιστότοπο διαθέσιμο και ασφαλή. Και στις δύο περιπτώσεις, νομική βάση είναι το έννομο συμφέρον μας κατά το άρθρο 6 παρ. 1 στοιχ. στ&rsquo; του ΓΚΠΔ &mdash; η λειτουργία της επιχείρησης και η απάντηση σε όσους απευθύνονται σε εμάς. Δεν συλλέγουμε ειδικές κατηγορίες δεδομένων και δεν λαμβάνουμε αυτοματοποιημένες αποφάσεις που σας αφορούν.",
+ "t713": "4. Ποιοι άλλοι έχουν πρόσβαση",
+ "t714": "Ο ιστότοπος φιλοξενείται από τη Cloudflare, η οποία επεξεργάζεται τα δεδομένα καταγραφής για λογαριασμό μας. Τα email που λαμβάνουμε διαχειρίζεται ο πάροχος ηλεκτρονικού ταχυδρομείου μας, το Google Workspace. Και οι δύο ενεργούν αποκλειστικά βάσει των οδηγιών μας, με σύμβαση επεξεργασίας κατά το άρθρο 28 του ΓΚΠΔ. Πριν από τη συνεργασία με πάροχο, βεβαιωνόμαστε ότι παρέχει επαρκείς εγγυήσεις τεχνικής και οργανωτικής ασφάλειας. Δεν πουλάμε προσωπικά δεδομένα και δεν τα διαβιβάζουμε για διαφημιστικούς σκοπούς ή για κατάρτιση προφίλ.",
+ "t715": "5. Πόσο καιρό τα διατηρούμε",
+ "t716": "Δεν ορίζουμε συγκεκριμένο χρόνο διατήρησης για την αλληλογραφία. Διατηρούμε όσα μας στέλνετε για όσο διάστημα παραμένει ενεργό το θέμα στο οποίο αφορούν, και στη συνέχεια για όσο εξακολουθούν να σχετίζονται με ενδεχόμενη συνεργασία, αδειοδότηση ή ρυθμιστική διαδικασία που μπορεί να προκύψει από αυτά. Όπου ο νόμος ή συμφωνία που ισχύει επιβάλλει μεγαλύτερη διατήρηση, τη διατηρούμε. Τα αρχεία καταγραφής διατηρούνται για όσο ορίζει ο πάροχος φιλοξενίας. Όταν τα δεδομένα δεν είναι πλέον απαραίτητα για τον σκοπό για τον οποίο συλλέχθηκαν και καμία νομική ή κανονιστική υποχρέωση δεν επιβάλλει τη διατήρησή τους, τα διαγράφουμε.",
+ "t717": "6. Διαβιβάσεις εκτός ΕΟΧ",
+ "t718": "Ο πάροχος φιλοξενίας λειτουργεί παγκόσμιο δίκτυο, οπότε δεδομένα ενδέχεται να υποβάλλονται σε επεξεργασία εκτός του Ευρωπαϊκού Οικονομικού Χώρου. Όπου συμβαίνει αυτό, η διαβίβαση καλύπτεται από τις τυποποιημένες συμβατικές ρήτρες της Ευρωπαϊκής Επιτροπής.",
+ "t719": "7. Πώς τα προστατεύουμε",
+ "t720": "Ο ιστότοπος σερβίρεται αποκλειστικά μέσω κρυπτογραφημένης σύνδεσης (HTTPS). Αποτελείται από στατικά αρχεία: δεν υπάρχει βάση δεδομένων, ούτε σύστημα σύνδεσης, ούτε κώδικας που εκτελείται στον server, οπότε κανένα προσωπικό δεδομένο δεν αποθηκεύεται στον ίδιο τον ιστότοπο. Επειδή η φόρμα επικοινωνίας ανοίγει το δικό σας πρόγραμμα email αντί να μεταδίδει το μήνυμα, αυτό υπάρχει μόνο στο δικό σας γραμματοκιβώτιο και στο δικό μας.",
+ "t722": "8. Τα δικαιώματά σας",
+ "t723": "Έχετε δικαίωμα να ζητήσετε αντίγραφο των προσωπικών δεδομένων που τηρούμε για εσάς, να διορθωθούν αν είναι ανακριβή, να διαγραφούν, να περιοριστεί ή να αντιταχθείτε στον τρόπο που τα χρησιμοποιούμε, και να τα λάβετε σε φορητή, αναγνώσιμη από μηχανήματα μορφή.",
+ "t724": "Διαγράφουμε τα δεδομένα σας όταν δεν είναι πλέον απαραίτητα για τον σκοπό για τον οποίο συλλέχθηκαν, όταν αντιτίθεστε στην επεξεργασία και δεν υφίσταται υπέρτερος νόμιμος λόγος, όταν έχουν υποβληθεί σε παράνομη επεξεργασία, ή όταν η διαγραφή επιβάλλεται από τον νόμο. Ενδέχεται να τα διατηρήσουμε όπου το απαιτεί νομική υποχρέωση ή όπου χρειάζονται για τη θεμελίωση, άσκηση ή υποστήριξη νομικών αξιώσεων.",
+ "t725": "Για να ασκήσετε οποιοδήποτε από αυτά τα δικαιώματα, γράψτε στο <a href=\"mailto:v.aidinis@drugtrek.com\">v.aidinis@drugtrek.com</a>. Θα απαντήσουμε εντός ενός μηνός από τη λήψη του αιτήματός σας, όπως ορίζει το άρθρο 12 του ΓΚΠΔ, και τηρούμε αρχείο κάθε αιτήματος και των ενεργειών στις οποίες προβήκαμε.",
+ "t726": "Αν θεωρείτε ότι επεξεργαστήκαμε τα δεδομένα σας παράνομα, μπορείτε να υποβάλετε καταγγελία στην Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα (Κηφισίας 1-3, 115 23 Αθήνα, <a href=\"https://www.dpa.gr\" rel=\"noopener\" target=\"_blank\">www.dpa.gr</a>).",
+ "t727": "9. Αν κάτι πάει στραβά",
+ "t728": "Αν σημειωθεί παραβίαση προσωπικών δεδομένων που ενδέχεται να επιφέρει κίνδυνο για τα δικαιώματα και τις ελευθερίες σας, θα ενημερώσουμε την Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα εντός 72 ωρών από τη στιγμή που θα λάβουμε γνώση, και θα ενημερώσουμε και εσάς απευθείας όπου ο κίνδυνος είναι υψηλός.",
+ "t729": "10. Cookies και ιχνηλάτηση",
+ "t730": "Ο ιστότοπος δεν χρησιμοποιεί cookies. Δεν διαθέτει εργαλεία στατιστικής ανάλυσης, διαφημιστικές ετικέτες ούτε ιχνηλάτηση από τρίτους. Το μόνο που αποθηκεύεται στη συσκευή σας είναι η προτίμηση γλώσσας, την οποία ορίζετε εσείς μέσω του διακόπτη γλώσσας.",
+ "t731": "11. Σύνδεσμοι προς άλλους ιστότοπους",
+ "t732": "Ορισμένες σελίδες παραπέμπουν σε ιστότοπους που δεν ελέγχουμε &mdash; άρθρα περιοδικών μέσω του doi.org, μητρώα κλινικών μελετών και ιστότοπους ρυθμιστικών αρχών. Μόλις ακολουθήσετε έναν τέτοιο σύνδεσμο, ισχύει η πολιτική απορρήτου του εκάστοτε ιστότοπου, και δεν έχουμε κανέναν έλεγχο στον τρόπο που διαχειρίζεται τα δεδομένα σας.",
+ "t700": "Πολιτική Απορρήτου",
+ "t701": "<a href=\"#home\">Αρχική</a> / <span>Πολιτική Απορρήτου</span>",
+ "t702": "Πώς διαχειριζόμαστε τα προσωπικά δεδομένα",
  "t000": "Καλώς ήρθατε στην DrugTrek",
  "t002": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z\"><\/path><circle cx=\"12\" cy=\"9.5\" r=\"2.5\"><\/circle><\/svg>Επιστημονικό Πάρκο Πατρών, Ρίο, Ελλάδα",
  "t004": "Αρχική",
@@ -1093,8 +1172,8 @@ const EL_TRANSLATIONS = {
  "t173": "Ολοκληρώθηκε",
  "t174": "Βελτιστοποίηση πρόδρομης ένωσης",
  "t175": "Φαρμακευτική χημεία που οδήγησε στο EL244.",
- "t176": "Ολοκληρώθηκε",
- "t177": "ADMET και PK/PD",
+ "t176": "Σε εξέλιξη",
+ "t177": "Χαρακτηρισμός ADMET και PK/PD",
  "t178": "Πάνελ ανακάλυψης, φαρμακοκινητική στον πνεύμονα και λιπιδομική μέτρηση της δέσμευσης του στόχου.",
  "t179": "Ολοκληρώθηκε",
  "t180": "Απόδειξη αποτελεσματικότητας",
@@ -1336,8 +1415,8 @@ const EL_TRANSLATIONS = {
   });
 
   // Pages: one view per menu item, named by the URL hash
-  const PAGES=['home','need','science','el244','pipeline','ip','news','team','references','contact'];
-  const pageName=p=>{const a=document.querySelector('.foot a[href="#'+p+'"]');return a?a.textContent.trim():p;};
+  const PAGES=['home','need','science','el244','pipeline','ip','news','team','references','contact','privacy'];
+  const pageName=p=>{const a=document.querySelector('.foot a[href="#'+p+'"],.bottom a[href="#'+p+'"]');return a?a.textContent.trim():p;};
   const names=Object.fromEntries(PAGES.map(p=>[p,true]));
   const views=document.querySelectorAll('[data-page]');
   let first=true;
