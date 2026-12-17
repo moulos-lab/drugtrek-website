@@ -8,6 +8,7 @@ database, no build step. The server only needs to serve files.
 
 Contents:
   index.html        the whole site (all 10 pages, CSS and JS inline)
+  fonts/            self-hosted web fonts (woff2)
   *.jpg, *.png,     images and logos
   *.svg
   og-image.jpg      link-preview image for social/email previews
@@ -30,23 +31,15 @@ Tested: Chrome, desktop / tablet / phone widths, English and Greek.
 No JavaScript console errors.
 
 
-FOUR THINGS TO SETTLE (please read)
------------------------------------
+STILL TO SETTLE (please read)
+-----------------------------
 
-1. FONTS AND GDPR  [recommended before launch]
-   index.html loads two Google Fonts (Open Sans, Raleway) from
-   fonts.googleapis.com / fonts.gstatic.com. That sends every visitor's
-   IP address to Google before any consent. German courts have found
-   this specific pattern to breach the GDPR.
-   Fix: self-host the font files and replace the <link> tags in <head>
-   with a local @font-face block. Also makes the page load faster.
-
-2. PRIVACY POLICY  [required]
+1. PRIVACY POLICY  [required, still open]
    The site has no privacy policy page. The contact form collects name,
    organisation and email address. An EU company needs a policy and a
    link to it in the footer.
 
-3. CONTACT FORM
+2. CONTACT FORM
    The form does NOT post to the server. It builds a message and opens
    the visitor's own mail client addressed to v.aidinis@drugtrek.com,
    with a copy-to-clipboard fallback shown on the page. Nothing is sent
@@ -55,18 +48,27 @@ FOUR THINGS TO SETTLE (please read)
    this needs a server-side handler (~20 lines of PHP) and the form's
    submit handler in index.html changed to POST to it.
 
-4. LINK PREVIEWS — ONE EDIT ONCE THE DOMAIN IS KNOWN
-   In <head> find this line:
+DONE IN THIS UPDATE
+-------------------
 
-       <meta property="og:image" content="og-image.jpg"/>
+* Fonts are now self-hosted (fonts/opensans.woff2, fonts/raleway.woff2,
+  130 KB together). The page makes no requests to Google any more, which
+  removes the GDPR problem and makes it load faster.
 
-   Change it to the absolute URL and add og:url:
+* og:image and og:url now carry absolute https://www.drugtrek.com/ URLs,
+  so link previews in email, LinkedIn and WhatsApp show the image.
 
-       <meta property="og:image" content="https://YOURDOMAIN/og-image.jpg"/>
-       <meta property="og:url" content="https://YOURDOMAIN/"/>
 
-   Facebook and LinkedIn will not resolve a relative image path, so
-   without this the link preview card shows no image.
+NOTE ON GREEK HEADINGS
+----------------------
+
+Raleway, the headings font, has no Greek glyphs - Google Fonts publishes
+no Greek subset for it. Greek headings therefore fall back to Open Sans,
+which does cover Greek. That was already happening before this update,
+but the fallback was whatever font the visitor's computer happened to
+choose, so it looked different on every machine. Open Sans is now named
+explicitly, so Greek headings are consistent everywhere and match the
+body text.
 
 
 NOT INCLUDED
