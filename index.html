@@ -54,6 +54,8 @@ sup a{font-weight:700}
 .btn.ghost:hover{background:var(--blue);color:#fff}
 .btn.line{border-color:#fff;color:#fff;background:transparent}
 .btn.line:hover{background:#fff;color:var(--blue)}
+.slide .btn.line{border-width:1px;border-color:rgba(255,255,255,.42);background:rgba(255,255,255,.07);font-weight:600;letter-spacing:.06em;backdrop-filter:blur(2px)}
+.slide .btn.line:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.85);color:#fff}
 </style>
 </head>
 <body>
@@ -170,16 +172,22 @@ sup a{font-weight:700}
 <main id="top">
 <!-- HOME: HERO SLIDER -->
 <style>
-.hero{position:relative;height:clamp(460px,78vh,680px);background:var(--navy);overflow:hidden;color:#fff}
+.hero{position:relative;height:clamp(360px,56vh,520px);background:var(--navy);overflow:hidden;color:#fff}
 .slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility .9s}
 .slide.on{opacity:1;visibility:visible}
 .slide>svg{position:absolute;inset:0;width:100%;height:100%}
-.slide .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
-.slide.photo-slide::after{background:linear-gradient(90deg,rgba(7,15,36,.55) 0%,rgba(7,15,36,.42) 45%,rgba(7,15,36,.18) 100%)}
+.slide .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%}.brand-slide .photo{object-position:50% 50%}.brand-slide .photo{animation:driftA 22s ease-in-out infinite;will-change:transform}.brand-slide .photo.alt{opacity:.6;mix-blend-mode:screen;animation:driftB 15s ease-in-out infinite}@keyframes driftA{0%{transform:scale(1.14) translate(0,0)}50%{transform:scale(1.23) translate(-3%,-1.8%)}100%{transform:scale(1.14) translate(0,0)}}@keyframes driftB{0%{transform:scale(1.26) translate(3%,1.7%)}50%{transform:scale(1.15) translate(-2.2%,-1.1%)}100%{transform:scale(1.26) translate(3%,1.7%)}}.brand-slide .glowwrap{position:absolute;left:-25%;top:-25%;width:150%;height:150%;z-index:1;pointer-events:none;mix-blend-mode:screen;opacity:.5;-webkit-mask-image:radial-gradient(34% 50% at 80% 50%,rgba(0,0,0,.92) 0%,rgba(0,0,0,.72) 26%,rgba(0,0,0,.34) 54%,rgba(0,0,0,0) 84%);mask-image:radial-gradient(34% 50% at 80% 50%,rgba(0,0,0,.92) 0%,rgba(0,0,0,.72) 26%,rgba(0,0,0,.34) 54%,rgba(0,0,0,0) 84%);animation:sweep 11s linear infinite}.brand-slide .glowimg{position:absolute;left:16.6667%;top:16.6667%;width:66.6667%;height:66.6667%;background:url(brand-glow.jpg) center/cover;animation:unsweep 11s linear infinite}@keyframes sweep{to{transform:rotate(360deg)}}@keyframes unsweep{to{transform:rotate(-360deg)}}@media (prefers-reduced-motion:reduce){.brand-slide .photo{animation:none}.brand-slide .photo.alt{display:none}.brand-slide .glowwrap{display:none}}
+.slide.brand-slide{background:radial-gradient(130% 95% at 50% 38%,#16305F 0%,#0B1A3A 55%,#060E22 100%)}
+.slide.brand-slide::after{background:rgba(6,14,34,.10)}
+.brandlock{display:flex;flex-direction:column;align-items:center;gap:22px}
+.brandlock .bmark{height:clamp(76px,11vw,122px);width:auto;display:block}
+.brandlock .bword{height:clamp(30px,4.4vw,52px);width:auto;display:block}
+.slide.photo-slide::after{background:linear-gradient(90deg,rgba(7,15,36,.55) 0%,rgba(7,15,36,.42) 45%,rgba(7,15,36,.18) 100%)}#s2::after{background:linear-gradient(90deg,rgba(7,15,36,.55) 0%,rgba(7,15,36,.42) 45%,rgba(7,15,36,.18) 100%),radial-gradient(46% 34% at 50% 46%,rgba(7,15,36,.60) 0%,rgba(7,15,36,.30) 60%,rgba(7,15,36,0) 100%)}
 .slide .art{position:absolute;left:50%;transform:translateX(-50%);bottom:13%;height:clamp(66px,21%,170px);width:auto;max-width:90%;filter:invert(1);mix-blend-mode:screen;opacity:.55;pointer-events:none}
 @media (max-width:640px){.slide .art{bottom:12%;opacity:.4}}
 .slide::after{content:"";position:absolute;inset:0;background:rgba(6,14,34,.38)}
-.slide .cap{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 90px;gap:16px}
+.slide .cap{margin-top:0;position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 90px;gap:16px}
+.hero .slide .cap{padding-bottom:30px}
 .slide h2{color:#fff;font:800 clamp(2.2rem,6vw,4.4rem)/1.05 'Raleway','Open Sans',sans-serif;text-transform:uppercase;letter-spacing:.01em;text-shadow:0 2px 18px rgba(0,0,0,.35);transform:translateY(14px);transition:transform 1s ease}
 .slide p{font-size:clamp(.85rem,1.6vw,1rem);letter-spacing:.22em;color:#DCE4F5;max-width:46em}
 .slide .btn{margin-top:14px}
@@ -195,21 +203,27 @@ sup a{font-weight:700}
 @media (max-width:640px){.slide .cap{padding:0 28px}.arrow{display:none}.slide p{letter-spacing:.12em}}
 </style>
 <section aria-label="Highlights" aria-roledescription="carousel" class="hero" data-page="home">
-<div aria-label="1 of 3" aria-roledescription="slide" class="slide photo-slide on" id="s1" role="group"><img class="photo" src="lungs-hero.jpg" alt="" width="1600" height="900">
+<div aria-label="1 of 4" aria-roledescription="slide" class="slide brand-slide on" id="s0" role="group"><img alt="" class="photo" height="900" src="brand-hero-v8.jpg" width="1600"/><img alt="" aria-hidden="true" class="photo alt" height="900" src="brand-hero-v8.jpg" width="1600"/><div aria-hidden="true" class="glowwrap"><div class="glowimg"></div></div>
+<div class="cap">
+<span class="brandlock"><img alt="" class="bmark" height="132" src="drugtrek-mark.png" width="135"/><img alt="DrugTrek" class="bword" height="60" src="drugtrek-wordmark-light.png" width="518"/></span>
+<p data-i18n="t740">INHALED MEDICINES FOR FIBROTIC LUNG DISEASE</p>
+</div>
+</div>
+<div aria-label="2 of 4" aria-roledescription="slide" class="slide photo-slide" id="s1" role="group"><img class="photo" src="lungs-hero-v10.jpg" alt="" width="1600" height="900">
 <div class="cap">
 <h2 data-i18n="t017">Pulmonary Fibrosis</h2>
 <p data-i18n="t018">A PROGRESSIVE LUNG DISEASE THAT STILL HAS TOO FEW OPTIONS</p>
 <a class="btn line" data-i18n="t019" href="#need">Read more about the need</a>
 </div>
 </div>
-<div aria-label="2 of 3" aria-roledescription="slide" class="slide photo-slide" id="s2" role="group"><img class="photo" src="el244-hero.jpg" alt="" width="1600" height="900">
+<div aria-label="3 of 4" aria-roledescription="slide" class="slide photo-slide" id="s2" role="group"><img class="photo" src="el244-hero-v13.jpg" alt="" width="1600" height="900">
 <div class="cap">
 <h2 data-i18n="t014">EL244</h2>
 <p data-i18n="t015">AN INHALED AUTOTAXIN INHIBITOR AND PPARγ AGONIST</p>
 <a class="btn line" data-i18n="t016" href="#el244">Read more about EL244</a>
 </div>
 </div>
-<div aria-label="3 of 3" aria-roledescription="slide" class="slide photo-slide" id="s3" role="group"><img class="photo" src="globe-hero.jpg" alt="" width="1600" height="900">
+<div aria-label="4 of 4" aria-roledescription="slide" class="slide photo-slide" id="s3" role="group"><img class="photo" src="globe-hero-v10.jpg" alt="" width="1600" height="900">
 <div class="cap">
 <h2 data-i18n="t020">Partnering</h2>
 <p data-i18n="t021">LICENSING, CO-DEVELOPMENT AND INVESTMENT IN EL244</p>
@@ -219,7 +233,7 @@ sup a{font-weight:700}
 <button aria-label="Previous slide" class="arrow prev" id="prevSlide" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"></path></svg></button>
 <button aria-label="Next slide" class="arrow next" id="nextSlide" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"></path></svg></button>
 <div aria-label="Choose slide" class="dots" id="dots" role="group">
-<button aria-current="true" aria-label="Slide 1" type="button"></button><button aria-label="Slide 2" type="button"></button><button aria-label="Slide 3" type="button"></button>
+<button aria-current="true" aria-label="Slide 1" type="button"></button><button aria-label="Slide 2" type="button"></button><button aria-label="Slide 3" type="button"></button><button aria-label="Slide 4" type="button"></button>
 </div>
 </section>
 <!-- HOME: CREDENTIALS -->
@@ -259,31 +273,27 @@ sup a{font-weight:700}
 <section aria-label="Explore" class="tiles" data-page="home">
 <div class="wrap">
 <div class="tile">
-<a aria-hidden="true" class="pic" href="#need" tabindex="-1"><img src="tile-need-v6.jpg" alt="" width="1024" height="768"></a>
-<h3 data-i18n="t025">The Need</h3><p data-i18n="t026">Why IPF still has too few options.</p>
-<a class="btn solid" data-i18n="t027" href="#need">Read more</a>
+<a aria-hidden="true" class="pic" href="#need" tabindex="-1"><img src="tile-need-v7.jpg" alt="" width="1024" height="768"></a>
+<h3 data-i18n="t025">The Need</h3><a class="btn solid" data-i18n="t027" href="#need">Read more</a>
 </div>
 <div class="tile">
-<a aria-hidden="true" class="pic" href="#science" tabindex="-1"><img src="tile-mechanism-v6.jpg" alt="" width="800" height="600"></a>
-<h3 data-i18n="t028">Mechanism</h3><p data-i18n="t029">Two fibrosis pathways, one molecule.</p>
-<a class="btn solid" data-i18n="t030" href="#science">Read more</a>
+<a aria-hidden="true" class="pic" href="#science" tabindex="-1"><img src="tile-mechanism-v7.jpg" alt="" width="1024" height="768"></a>
+<h3 data-i18n="t028">Mechanism</h3><a class="btn solid" data-i18n="t030" href="#science">Read more</a>
 </div>
 <div class="tile">
-<a aria-hidden="true" class="pic" href="#el244" tabindex="-1"><img src="tile-data-v5.jpg" alt="" width="800" height="600"></a>
-<h3 data-i18n="t031">EL244 Data</h3><p data-i18n="t032">Design, potency and preclinical results.</p>
-<a class="btn solid" data-i18n="t033" href="#el244">Read more</a>
+<a aria-hidden="true" class="pic" href="#el244" tabindex="-1"><img src="tile-data-v7.jpg" alt="" width="1024" height="768"></a>
+<h3 data-i18n="t031">EL244 Data</h3><a class="btn solid" data-i18n="t033" href="#el244">Read more</a>
 </div>
 <div class="tile">
-<a aria-hidden="true" class="pic" href="#pipeline" tabindex="-1"><img src="tile-pipeline-v4.jpg" alt="" width="1024" height="768"></a>
-<h3 data-i18n="t034">Pipeline</h3><p data-i18n="t035">From target discovery to an IND.</p>
-<a class="btn solid" data-i18n="t036" href="#pipeline">Read more</a>
+<a aria-hidden="true" class="pic" href="#pipeline" tabindex="-1"><img src="tile-pipeline-v7.jpg" alt="" width="1024" height="768"></a>
+<h3 data-i18n="t034">Pipeline</h3><a class="btn solid" data-i18n="t036" href="#pipeline">Read more</a>
 </div>
 </div>
 </section>
 <!-- HOME: INTRO -->
 <style>
 .intro{padding:0 0 80px}
-.intro .wrap{display:grid;grid-template-columns:minmax(0,.56fr) minmax(0,1.44fr);gap:48px;align-items:center}
+.intro .wrap{display:grid;grid-template-columns:minmax(0,.42fr) minmax(0,1.58fr);gap:48px;align-items:center}
 .intro .pic img{width:100%;height:auto;display:block}
 .intro h2{font-size:1.45rem;font-weight:700;margin-bottom:18px}
 .intro blockquote{margin:0 0 20px;padding:4px 0 4px 22px;border-left:4px solid var(--blue);font-size:1.05rem;color:var(--ink)}
@@ -292,7 +302,7 @@ sup a{font-weight:700}
 </style>
 <section aria-labelledby="intro-title" class="intro" data-page="home">
 <div class="wrap">
-<div class="pic"><img src="intro-lab-v3.jpg" alt="Two researchers in a laboratory reviewing lung imaging on a screen" width="928" height="720"></div>
+<div class="pic"><img src="intro-lab-v5.jpg" alt="A man using an inhaler by a window" width="1024" height="1024"></div>
 <div>
 <h2 data-i18n="t037" id="intro-title">DrugTrek is a Greek biotech developing inhaled medicines for fibrotic lung disease.</h2>
 <blockquote data-i18n="t038">Our lead candidate, EL244, is a first-in-class autotaxin inhibitor and PPARγ agonist designed to be breathed in, for idiopathic pulmonary fibrosis and other interstitial lung diseases.</blockquote>
@@ -307,7 +317,7 @@ sup a{font-weight:700}
 .glance h2{font-size:1.45rem;font-weight:700;text-align:center;margin-bottom:34px}
 .glance dl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .glance .row{background:#fff;padding:24px 26px;border-top:3px solid var(--blue)}
-.glance dt{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.glance dt{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}.glance dt.nocaps{text-transform:none;letter-spacing:.04em}
 .glance dd{margin:0;color:var(--ink);font-weight:600;line-height:1.5}
 .glance dd small{display:block;font-weight:400;color:var(--text);font-size:.88rem;margin-top:4px}
 .glance .val{color:var(--blue);font-size:1.25rem;font-weight:700}
@@ -321,7 +331,7 @@ sup a{font-weight:700}
 <div class="row"><dt data-i18n="t044">Delivery</dt><dd data-i18n="t045">Inhaled, to keep the drug in the lung</dd></div>
 <div class="row"><dt data-i18n="t046">Stage</dt><dd data-i18n="t047">Advanced preclinical<small>Preparing for IND-enabling studies</small></dd></div>
 <div class="row"><dt data-i18n="t048">ATX potency</dt><dd><span class="val" data-i18n="t049">IC50 0.050 µM</span><small data-i18n="t050">Three times more potent than GLPG1690 in the same assay (0.15 µM)<sup><a href="#ref-1">1</a></sup></small></dd></div>
-<div class="row"><dt data-i18n="t051">hERG</dt><dd><span class="val" data-i18n="t052">IC50 &gt; 25 µM</span><small data-i18n="t053">Early cardiac-safety screen<sup><a href="#ref-1">1</a></sup></small></dd></div>
+<div class="row"><dt class="nocaps" data-i18n="t051">hERG</dt><dd><span class="val" data-i18n="t052">IC50 &gt; 25 µM</span><small data-i18n="t053">Early cardiac-safety screen<sup><a href="#ref-1">1</a></sup></small></dd></div>
 <div class="row"><dt data-i18n="t054">Published</dt><dd data-i18n="t055">Cell Reports Medicine, May 2026<sup><a href="#ref-1">1</a></sup></dd></div>
 </dl>
 </div>
@@ -351,7 +361,7 @@ sup a{font-weight:700}
 <ul>
 <li><img src="logo-fleming.png" alt="BSRC Alexander Fleming logo"><span data-i18n="t058">BSRC Alexander Fleming<small>Founding shareholder</small></span></li>
 <li><img src="logo-unipharma.svg" alt="Uni-Pharma logo"><span data-i18n="t059">Uni-Pharma S.A.<small>Founding shareholder</small></span></li>
-<li><img src="logo-psp.png" alt="Patras Science Park logo"><span data-i18n="t060">Patras Science Park<small>Home base</small></span></li>
+<li><img src="logo-iqvia.png" alt="IQVIA logo"><span data-i18n="t060">IQVIA<small>Partner</small></span></li>
 <li><img src="logo-upatras.png" alt="University of Patras logo"><span data-i18n="t061">University of Patras<small>Academic partner</small></span></li>
 </ul>
 </div>
@@ -769,7 +779,7 @@ tr.key td:first-child{box-shadow:inset 4px 0 0 var(--violet)}
 <div class="partners">
 <article class="partner"><img class="plogo" src="logo-fleming.png" alt="BSRC Alexander Fleming logo"><span class="tagline" data-i18n="t246">Founding shareholder</span><h3 data-i18n="t247">BSRC Alexander Fleming</h3><p data-i18n="t248">A leading biomedical research institute in Greece. DrugTrek has research space at Fleming, with access to its facilities, including the Respiratory Unit mouse facility, the largest of its kind in Greece.</p></article>
 <article class="partner"><img class="plogo" src="logo-unipharma.svg" alt="Uni-Pharma logo"><span class="tagline" data-i18n="t249">Founding shareholder</span><h3 data-i18n="t250">Uni-Pharma S.A.</h3><p data-i18n="t251">One of Greece's leading pharmaceutical companies, selling in 75 international markets. It has built expertise and technology for inhalable drug formulations.</p></article>
-<article class="partner"><img class="plogo" src="logo-psp.png" alt="Patras Science Park logo"><span class="tagline" data-i18n="t252">Home base</span><h3 data-i18n="t253">Patras Science Park</h3><p data-i18n="t254">Incubator for new technology-based firms and host of the CERN Business Innovation Center in Greece. It gives DrugTrek its offices and a link to the University of Patras.</p></article>
+<article class="partner"><img class="plogo" src="logo-iqvia.png" alt="IQVIA logo"><span class="tagline" data-i18n="t252">Partner</span><h3 data-i18n="t253">IQVIA</h3><p data-i18n="t254">Global provider of clinical research services, data and technology to the life sciences industry.</p></article>
 <article class="partner"><img class="plogo" src="logo-upatras.png" alt="University of Patras logo"><span class="tagline" data-i18n="t255">Academic partner</span><h3 data-i18n="t256">University of Patras, Department of Chemistry</h3><p data-i18n="t257">A source of medicinal chemistry expertise, personnel and subcontracted services for DrugTrek's R&amp;D hub.</p></article>
 </div>
 </div>
@@ -980,6 +990,7 @@ tr.key td:first-child{box-shadow:inset 4px 0 0 var(--violet)}
    Values are HTML, so keep any <sup>, <small>, <strong> and <a> tags from the English.
    Every key left out simply stays in English. */
 const EL_TRANSLATIONS = {
+ "t740": "ΕΙΣΠΝΕΟΜΕΝΑ ΦΑΡΜΑΚΑ ΓΙΑ ΤΙΣ ΙΝΩΤΙΚΕΣ ΠΑΘΗΣΕΙΣ ΤΟΥ ΠΝΕΥΜΟΝΑ",
  "t995": "Πολιτική Απορρήτου",
  "t704": "1. DRUGTREK",
  "t705": "Η DRUGTREK είναι ο υπεύθυνος επεξεργασίας των προσωπικών δεδομένων που περιγράφονται στην παρούσα ενημέρωση.<br/>Έδρα: Επιστημονικό Πάρκο Πατρών, 26504 Ρίο, Πάτρα, Ελλάδα",
@@ -1035,16 +1046,12 @@ const EL_TRANSLATIONS = {
  "t023": "<strong>Με κριτές<\/strong>Το EL244 δημοσιεύτηκε στο Cell Reports Medicine, Μάιος 2026",
  "t024": "<strong>Κατοχυρωμένο με δίπλωμα ευρεσιτεχνίας<\/strong>Χορηγήθηκε ευρωπαϊκό δίπλωμα ευρεσιτεχνίας· η οικογένεια PCT του EL244 σε 8 δικαιοδοσίες",
  "t025": "Η ανάγκη",
- "t026": "Γιατί η ΙΠΙ εξακολουθεί να έχει ελάχιστες επιλογές.",
  "t027": "Διαβάστε περισσότερα",
  "t028": "Μηχανισμός",
- "t029": "Δύο μονοπάτια ίνωσης, ένα μόριο.",
  "t030": "Διαβάστε περισσότερα",
  "t031": "Δεδομένα EL244",
- "t032": "Σχεδιασμός, δραστικότητα και προκλινικά αποτελέσματα.",
  "t033": "Διαβάστε περισσότερα",
  "t034": "Πορεία ανάπτυξης",
- "t035": "Από την ανακάλυψη του στόχου έως την αίτηση IND.",
  "t036": "Διαβάστε περισσότερα",
  "t037": "Η DrugTrek είναι μια ελληνική εταιρεία βιοτεχνολογίας που αναπτύσσει εισπνεόμενα φάρμακα για τις ινωτικές πνευμονοπάθειες.",
  "t038": "Το κύριο υποψήφιο φάρμακό μας, το EL244, είναι ένας πρωτοποριακός (first-in-class) αναστολέας της αυτοταξίνης και αγωνιστής του PPARγ, σχεδιασμένος για χορήγηση με εισπνοή, για την ιδιοπαθή πνευμονική ίνωση και άλλες διάμεσες πνευμονοπάθειες.",
@@ -1067,7 +1074,7 @@ const EL_TRANSLATIONS = {
  "t057": "Επικοινωνήστε μαζί μας",
  "t058": "ΕΚΕΒΕ «Αλέξανδρος Φλέμινγκ»<small>Ιδρυτικός μέτοχος<\/small>",
  "t059": "Uni-Pharma A.E.<small>Ιδρυτικός μέτοχος<\/small>",
- "t060": "Επιστημονικό Πάρκο Πατρών<small>Έδρα<\/small>",
+ "t060": "IQVIA<small>Συνεργάτης<\/small>",
  "t061": "Πανεπιστήμιο Πατρών<small>Ακαδημαϊκός συνεργάτης<\/small>",
  "t062": "Η ανάγκη",
  "t063": "<a href=\"#home\">Αρχική<\/a> / Επιστήμη / <span>Η ανάγκη<\/span>",
@@ -1261,9 +1268,9 @@ const EL_TRANSLATIONS = {
  "t249": "Ιδρυτικός μέτοχος",
  "t250": "Uni-Pharma A.E.",
  "t251": "Μία από τις κορυφαίες φαρμακευτικές εταιρείες της Ελλάδας, με πωλήσεις σε 75 διεθνείς αγορές. Έχει αναπτύξει τεχνογνωσία και τεχνολογία για εισπνεόμενα φαρμακευτικά σκευάσματα.",
- "t252": "Έδρα",
- "t253": "Επιστημονικό Πάρκο Πατρών",
- "t254": "Θερμοκοιτίδα νέων επιχειρήσεων έντασης τεχνολογίας και φορέας του Business Innovation Center του CERN στην Ελλάδα. Παρέχει στην DrugTrek τα γραφεία της και τη σύνδεση με το Πανεπιστήμιο Πατρών.",
+ "t252": "Συνεργάτης",
+ "t253": "IQVIA",
+ "t254": "Παγκόσμιος πάροχος υπηρεσιών κλινικής έρευνας, δεδομένων και τεχνολογίας για τον κλάδο των βιοεπιστημών.",
  "t255": "Ακαδημαϊκός συνεργάτης",
  "t256": "Πανεπιστήμιο Πατρών, Τμήμα Χημείας",
  "t257": "Πηγή τεχνογνωσίας φαρμακευτικής χημείας, προσωπικού και υπηρεσιών υπεργολαβίας για τον κόμβο Έρευνας και Ανάπτυξης της DrugTrek.",
